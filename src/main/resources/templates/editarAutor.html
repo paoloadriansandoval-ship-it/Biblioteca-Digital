@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="favicon.ico">
+    <title>Libreria | Aplicación para publicar los autores cuyos libros hemos adquirido.</title>
+    <!-- Bootstrap core CSS -->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="bootstrap/css/jumbotron.css" rel="stylesheet">
+    <link href="bootstrap/css/sticky-footer-navbar.css" rel="stylesheet">
+    <link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet" >
+  </head>
+  <body>
+    <header th:insert="~{Fragments/Menu}"></header>
+    <h1>Editar Autor</h1>
+    <form th:action="@{/Autor/actualizar}" th:object="${autor}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Nombre completo del nuevo autor:</label>
+    <input type="text" th:field="*{nombre}">
+    <br><br>
+    <button type="submit">
+        Guardar
+    </button>
+</form>
+    <footer th:insert="~{Fragments/Footer}"></footer>
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script> 
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+	<script src="bootstrap/js/bootstrap.min.js"></script>    
+    <script src="tinymce/tinymce.min.js"></script>
+  </body>
+</html>

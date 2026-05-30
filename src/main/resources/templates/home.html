@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Digital | Extensión digital de la biblioteca local</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:insert="~{Fragments/Menu}"></header>
+<img th:src="@{/Portadas/Libreria-removebg-preview.png}" class="logo" width="150" height="150">
+  <section class="cards-container">
+    <article class="card"
+    th:each="Libro : ${libros}">
+      <img th:src="@{/Portadas/{img}(img=${Libro.imagen})}"
+        alt="Portada del libro" class="card__image">
+      <div class="card__content">
+        <h2 class="card__title" th:text="'Titulo: '+ ${Libro.titulo}"></h2>
+        <p class="card__text" th:text="'Autor: ' + ${Libro.autor.nombre}"></p>
+        <a class="card__button" th:href="@{/libros/{id}(id=${Libro.id})}"> Ver más </a>
+      </div>
+    </article>
+  </section>
+  <footer th:insert="~{Fragments/Footer}"></footer>
+</body>
+</html>

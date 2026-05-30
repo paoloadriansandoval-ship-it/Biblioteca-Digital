@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Detalles del Libro</title>
+</head>
+<body>
+<header th:insert="~{Fragments/Menu}"></header>
+<img th:src="@{/Portadas/Libreria-removebg-preview.png}" class="logo" width="150" height="150">
+	<h1 th:text="'Titulo: ' + ${libro.titulo}"></h1>
+	<img th:src="@{/Portadas/{img}(img=${libro.imagen})}" alt="Portada del libro" class="card__image" width="200" height="300">
+	<h3 th:text="'Autor: ' + ${libro.autor.nombre}"></h3>
+	<a th:href="@{/libros/eliminar/{id}(id=${libro.id})}">Rentar libro</a>
+<footer th:insert="~{Fragments/Footer}"></footer>
+</body>
+</html>

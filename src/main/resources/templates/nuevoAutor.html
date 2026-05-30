@@ -1,37 +1,73 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="icon" href="favicon.ico">
-    <title>Libreria | Aplicación para publicar los autores cuyos libros hemos adquirido.</title>
-    <!-- Bootstrap core CSS -->
-    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom styles for this template -->
-    <link href="bootstrap/css/jumbotron.css" rel="stylesheet">
-    <link href="bootstrap/css/sticky-footer-navbar.css" rel="stylesheet">
-    <link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet" >
-  </head>
-  <body>
-    <header th:insert="~{Fragments/Menu}"></header>
-    <h1>Nuevo Autor</h1>
-<form th:action="@{/Autor/guardar}" th:object="${Autor}" method="post">
-    <label>Nombre completo del nuevo autor:</label>
-    <input type="text" th:field="*{nombre}">
-    <br><br>
-    <button type="submit">
-        Guardar
-    </button>
-</form>
-    <footer th:insert="~{Fragments/Footer}"></footer>
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script> 
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-	<script src="bootstrap/js/bootstrap.min.js"></script>    
-    <script src="tinymce/tinymce.min.js"></script>
-  </body>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca Digital | Nuevo Autor</title>
+<link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/bootstrap/css/jumbotron.css}">
+<link rel="stylesheet" th:href="@{/bootstrap/css/sticky-footer-navbar.css}">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<style>
+    body{
+        background-color:#f4f6f9;
+    }
+    .contenido{
+        margin-top:100px;
+        margin-bottom:50px;
+    }
+    .card{
+        border:none;
+        box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    }
+    .card-header{
+        font-size:1.3rem;
+        font-weight:bold;
+    }
+</style>
+</head>
+<body>
+<header th:insert="~{Fragments/Menu :: menu-principal}"></header>
+<img alt ="logo" th:src="@{/Portadas/Libreria-removebg-preview.png}" width="136" height="136">
+<div class="container contenido">
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                Registrar Autor
+            </div>
+            <div class="card-body">
+                <form th:action="@{/Autor/guardar}"
+                      th:object="${Autor}"
+                      method="post">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">
+                            Nombre completo del autor
+                        </label>
+                        <input type="text"
+                               id="nombre"
+                               class="form-control"
+                               th:field="*{nombre}"
+                               placeholder="Ingrese el nombre completo"
+                               required>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <a th:href="@{/Autor}"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+                        <button type="submit"
+                                class="btn btn-success">
+                            Guardar Autor
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<footer th:insert="~{Fragments/Footer}"></footer>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+</body>
 </html>
